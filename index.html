@@ -13,9 +13,15 @@
         <link rel="stylesheet" href="css/leaflet.photon.css">
         <link rel="stylesheet" href="css/leaflet-measure.css">
         <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
         #map {
-            width: 862px;
-            height: 879px;
+            width: 100%;
+            height: 100%;
         }
         </style>
         <title></title>
@@ -43,7 +49,15 @@
             zoomControl:false, maxZoom:28, minZoom:1
         }).fitBounds([[45.05224585017011,17.397552798284845],[45.21382467202931,17.62151075618383]]);
         var hash = new L.Hash(map);
-        map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        var baseTree = {
+            label: 'Base Layers',
+            children: [
+                { label: "OpenStreetMap", layer: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: ''}) },
+                { label: "Google Satellite", layer: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {attribution: ''}) }
+            ]
+        };
+        baseTree.children[0].layer.addTo(map);
+        map.attributionControl.setPrefix('<a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a> &middot; &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
         // remove popup's row if "visible-with-data"
         function removeEmptyRowsFromPopupContent(content, feature) {
@@ -293,7 +307,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,255,147,0.4980392156862745)',
@@ -308,7 +322,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,240,0,0.4980392156862745)',
@@ -323,7 +337,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,153,153,0.4980392156862745)',
@@ -338,7 +352,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(153,102,255,0.4980392156862745)',
@@ -353,7 +367,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,153,51,0.4980392156862745)',
@@ -368,7 +382,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,153,51,0.4980392156862745)',
@@ -383,7 +397,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(0,102,0,0.4980392156862745)',
@@ -398,7 +412,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(211,141,84,0.4980392156862745)',
@@ -413,7 +427,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(233,198,169,0.4980392156862745)',
@@ -428,7 +442,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(51,153,51,0.4980392156862745)',
@@ -443,7 +457,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(153,223,255,0.4980392156862745)',
@@ -458,7 +472,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(0,179,255,0.4980392156862745)',
@@ -488,7 +502,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,51,0,0.4980392156862745)',
@@ -503,7 +517,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(71,198,255,0.4980392156862745)',
@@ -518,7 +532,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(146,208,80,0.4980392156862745)',
@@ -533,7 +547,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(153,255,102,0.4980392156862745)',
@@ -548,7 +562,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(217,217,217,0.4980392156862745)',
@@ -563,7 +577,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(153,225,255,0.4980392156862745)',
@@ -591,7 +605,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,255,255,0.4980392156862745)',
@@ -606,7 +620,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,255,255,0.4980392156862745)',
@@ -621,7 +635,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,255,255,0.4980392156862745)',
@@ -636,7 +650,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(212,0,14,0.13333333333333333)',
@@ -664,7 +678,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 15.0, 
+                weight: 2.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,255,255,0.4)',
@@ -679,7 +693,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(198,156,221,0.4980392156862745)',
@@ -694,7 +708,7 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 4.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(0,0,0,0.14901960784313725)',
@@ -723,7 +737,7 @@
             {label: 'KN_1_1<br /><table><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_stambena0.png" /></td><td>stambena</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_mješovita1.png" /></td><td>mješovita</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_javnaidruštvena2.png" /></td><td>javna i društvena</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_proizvodna3.png" /></td><td>proizvodna</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_poslovna4.png" /></td><td>poslovna</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_komunalnoservisna5.png" /></td><td>komunalno-servisna</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_groblje6.png" /></td><td>groblje</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_zemljištenamijenjenopoljoprivredi7.png" /></td><td>zemljište namijenjeno poljoprivredi</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_ostalozemljištenamijenjenopoljoprivredi8.png" /></td><td>ostalo zemljište namijenjeno poljoprivredi</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_zemljištenamijenjenošumi9.png" /></td><td>zemljište namijenjeno šumi</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_površineunutarnjihvoda10.png" /></td><td>površine unutarnjih voda</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_površinamora11.png" /></td><td>površina mora</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_ostalozemljište12.png" /></td><td>ostalo zemljište</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_ugostiteljskoturistička13.png" /></td><td>ugostiteljsko-turistička</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_akvakultura14.png" /></td><td>akvakultura</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_sportskorekreacijska15.png" /></td><td>sportsko-rekreacijska</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_zelenepovršine16.png" /></td><td>zelene površine</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_površineinfrastrukture17.png" /></td><td>površine infrastrukture</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_površineinfrastruktureluke18.png" /></td><td>površine infrastrukture - luke</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_prometnapovršina19.png" /></td><td>prometna površina</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_kolnopješačkapovršina20.png" /></td><td>kolno-pješačka površina</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_pješačkapovršina21.png" /></td><td>pješačka površina</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_biciklističkapovršina22.png" /></td><td>biciklistička površina</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_ppgpakžkbp23.png" /></td><td>pp, gp, ak, žk, bp</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_površineodređeneplanovimavišegreda24.png" /></td><td>površine određene planovima višeg reda</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_Kodtemenijepoznat25.png" /></td><td>Kod teme nije poznat</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_posebnanamjena26.png" /></td><td>posebna namjena</td></tr><tr><td style="text-align: center;"><img src="legend/KN_1_1_2_UPUPovršinaodređenaurbanističkimplanomuređenja27.png" /></td><td>(UPU) Površina određena urbanističkim planom uređenja</td></tr></table>', layer: layer_KN_1_1_2},
             {label: '<img src="legend/Katastar_1.png" /> Katastar', layer: layer_Katastar_1},
             {label: '<img src="legend/Granica_0.png" /> Granica', layer: layer_Granica_0},]
-        var lay = L.control.layers.tree(null, overlaysTree,{
+        var lay = L.control.layers.tree(baseTree, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
             //closedSymbol: '&#8862; &#x1f5c0;',
